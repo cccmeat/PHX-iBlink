@@ -1,0 +1,26 @@
+name: Verify PHX-Pause
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test shared rules and inspect project
+        run: |
+          sh Tests/run.sh
+          python3 Tests/check.py
+          plutil -lint PHXPause.xcodeproj/project.pbxproj
+      - name: Build iPad app and embedded extensions without signing
+        run: |
+          xcodebuild -version
+          xcodebuild -project PHXPause.xcodeproj -scheme Pause -configuration Debug \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/PauseBuild" \
+            CODE_SIGNING_ALLOWED=NO build
+          test "$(find "$RUNNER_TEMP/PauseBuild/Build/Products/Debug-iphoneos/Pause.app/PlugIns" -name '*.appex' | wc -l | tr -d ' ')" = 3

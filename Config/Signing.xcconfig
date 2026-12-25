@@ -1,0 +1,6 @@
+// Set these three values for a device build. Use a registered App Group for all four targets.
+APP_ID = org.example.PHXPause
+GROUP_ID = group.org.example.PHXPause
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"
