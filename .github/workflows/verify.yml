@@ -1,4 +1,4 @@
-name: Verify PHX-Pause
+name: Verify PHX-iBlink
 on:
   workflow_dispatch:
   push:
@@ -20,7 +20,7 @@ jobs:
       - name: Build iPad app and embedded extensions without signing
         run: |
           xcodebuild -version
-          xcodebuild -project PHXPause.xcodeproj -scheme Pause -configuration Debug \
+          xcodebuild -quiet -project PHXPause.xcodeproj -scheme Pause -configuration Debug \
             -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/PauseBuild" \
             CODE_SIGNING_ALLOWED=NO build
           test "$(find "$RUNNER_TEMP/PauseBuild/Build/Products/Debug-iphoneos/Pause.app/PlugIns" -name '*.appex' | wc -l | tr -d ' ')" = 3

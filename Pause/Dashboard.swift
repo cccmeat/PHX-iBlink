@@ -16,7 +16,7 @@ struct Dashboard: View {
                 VStack(alignment:.leading,spacing:24) {
                     HStack {
                         Image(systemName:"water.waves").font(.title2.bold()).foregroundStyle(sea)
-                        Text("小歇一下").font(.title2.bold())
+                        Text("企鵝休息站").font(.title2.bold())
                         Spacer()
                         Button { showParent = true } label: {
                             Label("家長設定",systemImage:"lock.fill").font(.headline)

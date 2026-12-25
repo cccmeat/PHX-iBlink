@@ -39,7 +39,7 @@ for t in targets:
                    path=t+('.appex' if ext else '.app'),sourceTree='BUILT_PRODUCTS_DIR',includeInIndex=0)
 for t in targets:
     ext=t!='Pause'
-    info=dict(CFBundleDevelopmentRegion='zh_TW',CFBundleDisplayName=t if ext else '小歇一下',
+    info=dict(CFBundleDevelopmentRegion='zh_TW',CFBundleDisplayName=t if ext else '企鵝休息站',
               CFBundleExecutable='$(EXECUTABLE_NAME)', CFBundleIdentifier='$(PRODUCT_BUNDLE_IDENTIFIER)',
               CFBundleInfoDictionaryVersion='6.0',CFBundleName='$(PRODUCT_NAME)',
               CFBundlePackageType='XPC!' if ext else 'APPL',CFBundleShortVersionString='0.1',CFBundleVersion='1',

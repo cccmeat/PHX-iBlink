@@ -1,6 +1,10 @@
-# PHX-Pause · 小歇一下
+# PHX-iBlink · 企鵝休息站
 
-給 iPad 的單機家長管控初版 v0.1。SwiftUI 主程式、三個 Screen Time Extension 和一份跨平台 C 計時核心。介面使用繁體中文。此份原始碼尚未在 Xcode 編譯或在實機驗收，首次測試請由家長在旁操作。
+給 iPad 的單機家長管控初版 v0.1。SwiftUI 主程式、三個 Screen Time Extension 和一份跨平台 C 計時核心。介面使用繁體中文。[查看 GitHub Actions 編譯結果](https://github.com/cccmeat/PHX-iBlink/actions/workflows/verify.yml)。實機尚待驗收，首次測試請由家長在旁操作。
+
+[工程入口](AGENTS.md) · [產品規格與驗收](_gov/intent.md) · [工程接續](docs/workflow.md) · [設計取捨](docs/design.md) · [iPad 驗收清單](Tests/iPad.md)
+
+公開名稱為 PHX-iBlink，沿用原型的 PHXPause.xcodeproj 與 Pause scheme。
 
 ## 如何開始
 
@@ -44,7 +48,7 @@
 ### 卡住時
 
 1. 到期後仍看到封鎖畫面，按「我休息好了」。未到期會關閉被擋的 App。按鈕會先嘗試解除已到期的限制及檢查監控。若修復失敗，使用支援的 SDK 和 iPadOS 26.5 以上可嘗試打開主 App。
-2. 若未恢復，手動開啟「小歇一下」按「檢查監控」。仍然異常時由家長輸入 PIN「停用本 App 的管控」。不會清除其他 App 或系統設定的限制。
+2. 若未恢復，手動開啟「企鵝休息站」按「檢查監控」。仍然異常時由家長輸入 PIN「停用本 App 的管控」。不會清除其他 App 或系統設定的限制。
 3. PIN 只存在本機鑰匙圈。五次錯誤暫停五分鐘。初版尚未提供忘記 PIN 的重設流程，請妥善保存。必要時由監護人在系統的螢幕使用時間管理該 App 的授權。
 
 ### 已知限制
